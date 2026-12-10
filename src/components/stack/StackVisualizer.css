@@ -1,0 +1,231 @@
+.stack-visualizer {
+  /* Variáveis CSS: altura de cada "vaga" da pilha (item + espaço entre itens) */
+  --stack-item-height: 2.75rem;
+  --stack-gap: 0.4rem;
+  --stack-slot: calc(var(--stack-item-height) + var(--stack-gap));
+
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.stack-visualizer h2 {
+  margin: 0 0 0.5rem;
+  color: #38bdf8;
+}
+
+.stack-description {
+  margin: 0 0 1.5rem;
+  color: #94a3b8;
+}
+
+/* ---------- Controles ---------- */
+.stack-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.stack-controls input {
+  width: 8rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  background: #1e293b;
+  color: #f1f5f9;
+  font-size: 1rem;
+}
+
+.stack-controls input:focus {
+  outline: 2px solid #38bdf8;
+  outline-offset: 1px;
+}
+
+.stack-controls button {
+  padding: 0.6rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms, transform 100ms;
+}
+
+.stack-controls button:hover:not(:disabled) {
+  background: #7dd3fc;
+}
+
+.stack-controls button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.stack-controls button.secondary {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+.stack-controls button.secondary:hover:not(:disabled) {
+  background: #475569;
+}
+
+.stack-controls button:disabled,
+.stack-controls input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Corpo: pilha + histórico lado a lado ---------- */
+.stack-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+/* ---------- Desenho da pilha ---------- */
+.stack-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* O rótulo "← topo" é position: absolute (não ocupa espaço no layout),
+     então reservamos aqui a área onde ele aparece, à direita do copo. */
+  padding-right: 5rem;
+}
+
+/* O "copo": aberto em cima, como uma pilha de pratos */
+.stack-container {
+  width: 11rem;
+  padding: 0.5rem;
+  display: flex;
+  /* column-reverse: o primeiro item do array (base) fica EMBAIXO */
+  flex-direction: column-reverse;
+  gap: var(--stack-gap);
+  border: 3px solid #475569;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+}
+
+.stack-empty {
+  margin: auto;
+  color: #64748b;
+  font-style: italic;
+}
+
+.stack-item {
+  position: relative;
+  flex-shrink: 0;
+  height: var(--stack-item-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #1e293b;
+  border: 2px solid #334155;
+  font-size: 1.15rem;
+  font-weight: 600;
+  animation: stack-push 300ms ease-out;
+  transition: background 200ms, border-color 200ms, transform 200ms;
+}
+
+.stack-item.is-top {
+  border-color: #38bdf8;
+}
+
+.stack-item.is-highlighted {
+  background: #facc15;
+  border-color: #facc15;
+  color: #0f172a;
+  transform: scale(1.06);
+}
+
+/* Trocar o nome da animação faz o navegador tocar a nova animação */
+.stack-item.is-removing {
+  animation: stack-pop 300ms ease-in forwards;
+}
+
+.stack-top-label {
+  position: absolute;
+  left: calc(100% + 1rem);
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #38bdf8;
+}
+
+.stack-size {
+  margin: 0.75rem 0 0;
+  color: #94a3b8;
+}
+
+@keyframes stack-push {
+  from {
+    opacity: 0;
+    transform: translateY(-2.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stack-pop {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-2.5rem);
+  }
+}
+
+/* ---------- Histórico de operações ---------- */
+.stack-log {
+  flex: 1;
+  min-width: 16rem;
+}
+
+.stack-log h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: #cbd5e1;
+}
+
+.stack-log ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.stack-log li {
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid;
+  border-radius: 4px;
+  background: #1e293b;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.9rem;
+}
+
+.log-success {
+  border-color: #4ade80;
+}
+
+.log-error {
+  border-color: #f87171;
+  color: #fecaca;
+}
+
+.log-info {
+  border-color: #facc15;
+}
+
+.stack-log-empty {
+  margin: 0;
+  color: #64748b;
+  font-style: italic;
+}

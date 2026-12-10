@@ -1,4 +1,5 @@
 import "./App.css";
+import { StackVisualizer } from "./components/stack/StackVisualizer";
 
 // App é um "componente": uma função que retorna um pedaço de interface (JSX).
 function App() {
@@ -9,7 +10,8 @@ function App() {
       </header>
 
       <main className="app-main">
-        {/* Aqui entrarão as estruturas (pilhas, filas e listas ligadas) nas próximas etapas */}
+        {/* Por enquanto só a pilha. Fila, lista ligada e árvore binária entram nas próximas etapas. */}
+        <StackVisualizer />
       </main>
     </div>
   );
